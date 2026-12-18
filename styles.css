@@ -125,3 +125,7 @@ html{scroll-padding-top:90px}body{background:var(--cream);color:var(--ink)}.cont
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media(max-width:800px){.mobile-cart:not([hidden]){display:flex;position:fixed;left:0;right:0;bottom:0;align-items:center;justify-content:space-between;padding:10px 17px max(10px,env(safe-area-inset-bottom));box-shadow:0 -4px 20px #3b180028}.mobile-cart strong,.mobile-cart small{display:block}.mobile-cart small{font-size:16px;font-weight:700}.mobile-cart .button{min-height:44px}}
 .subscription-section .subscription-meal img{object-fit:contain}.subscription-section .subscription-meal{background:#f5e9d5}.hero-actions .button-whatsapp,.checkout-button,#subscription-enquiry{font-weight:700}
+
+/* Keep ordering controls consistent across every meal category. */
+.menu-group .add-button,.menu-group .quantity-button{background:var(--red);color:#fff;border-color:var(--red)}
+.menu-group .add-button:hover,.menu-group .quantity-button:hover{background:var(--red-dark);color:#fff;border-color:var(--red-dark)}
