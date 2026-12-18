@@ -109,5 +109,13 @@ element('order-form').handlers.submit({preventDefault(){}});
 const multi=new URL(orderUrl).searchParams.get('text');
 assert(multi.includes('Afternoon meals')&&multi.includes('Night meals')&&multi.includes('4 pieces')&&multi.includes('One combo'));
 element('subscription-enquiry').handlers.click();
-assert(new URL(orderUrl).searchParams.get('text').includes('monthly breakfast subscription pricing'));
+assert(new URL(orderUrl).searchParams.get('text').includes('monthly breakfast, lunch and dinner subscriptions with free home delivery'));
+run("setLanguage('kn')");
+element('subscription-enquiry').handlers.click();
+assert(new URL(orderUrl).searchParams.get('text').includes('ಉಚಿತ ಮನೆ ವಿತರಣೆ'));
+const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+assert(html.includes('tel:+918867256096'));
+assert(html.includes('ಉಚಿತ ಮನೆ ವಿತರಣೆ'));
+assert.equal((html.match(/<figure class="subscription-meal /g)||[]).length,3);
 console.log('PASS: full-day menu, price, units, distinct lunch/dinner orders, combos, and subscription enquiry.');
+
