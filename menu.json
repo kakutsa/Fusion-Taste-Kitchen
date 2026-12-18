@@ -1,8 +1,38 @@
 [
-  {"id":"puri","name":"Puri","price":50,"description":"Golden puris."},
-  {"id":"idli","name":"Idli","price":50,"description":"Soft steamed idlis."},
-  {"id":"pohe","name":"Pohe (Avalakki)","price":50,"description":"A comforting flattened rice breakfast."},
-  {"id":"uppittu","name":"Uppittu","price":50,"description":"Traditional savoury semolina breakfast."},
-  {"id":"shira","name":"Shira","price":50,"description":"Sweet semolina dish."},
-  {"id":"rice-bath","name":"Rice Bath","price":50,"description":"Flavourful morning rice dish."}
+  {
+    "id": "puri",
+    "name": "ಪೂರಿ",
+    "price": 50,
+    "description": "ಗರಿಗರಿಯಾದ ಪೂರಿ."
+  },
+  {
+    "id": "idli",
+    "name": "ಇಡ್ಲಿ",
+    "price": 50,
+    "description": "ಮೃದುವಾದ ಹಬೆಯಲ್ಲಿ ಬೇಯಿಸಿದ ಇಡ್ಲಿ."
+  },
+  {
+    "id": "pohe",
+    "name": "ಅವಲಕ್ಕಿ",
+    "price": 50,
+    "description": "ರುಚಿಯಾದ ಅವಲಕ್ಕಿ ಉಪಾಹಾರ."
+  },
+  {
+    "id": "uppittu",
+    "name": "ಉಪ್ಪಿಟ್ಟು",
+    "price": 50,
+    "description": "ರವೆಯಿಂದ ತಯಾರಿಸಿದ ರುಚಿಕರ ಉಪ್ಪಿಟ್ಟು."
+  },
+  {
+    "id": "shira",
+    "name": "ಶಿರಾ (ಕೇಸರಿಬಾತ್)",
+    "price": 50,
+    "description": "ಸಿಹಿಯಾದ ರವೆಯ ತಿಂಡಿ."
+  },
+  {
+    "id": "rice-bath",
+    "name": "ರೈಸ್ ಬಾತ್",
+    "price": 50,
+    "description": "ರುಚಿಕರವಾದ ಅನ್ನದ ಉಪಾಹಾರ."
+  }
 ]
