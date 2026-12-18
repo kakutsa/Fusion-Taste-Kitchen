@@ -27,3 +27,28 @@ html[lang=kn] .nav-inner nav{gap:22px}
 .item-photo img{width:100%;height:100%;display:block;object-fit:cover}
 .photo-note{color:var(--muted);font-size:12px;margin:14px 0 0}
 @media(max-width:650px){.photo-note{font-size:11px}}
+
+/* One consistent Noto type system for both languages, bundled locally. */
+@font-face{font-family:KitchenKannada;src:url('./NotoSansKannada-Regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0C80-0CFF,U+200C-200D}
+@font-face{font-family:KitchenKannada;src:url('./NotoSansKannada-Bold.woff') format('woff');font-weight:600 900;font-style:normal;font-display:swap;unicode-range:U+0C80-0CFF,U+200C-200D}
+@font-face{font-family:KitchenLatin;src:url('./NotoSans-Regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:KitchenLatin;src:url('./NotoSans-Bold.woff') format('woff');font-weight:600 900;font-style:normal;font-display:swap}
+:root{--kitchen-font:KitchenKannada,KitchenLatin,"Noto Sans Kannada","Nirmala UI","Kannada Sangam MN",system-ui,sans-serif}
+body,html[lang=kn] body,button,input,select,textarea,html[lang=kn] button,html[lang=kn] input,html[lang=kn] select,html[lang=kn] textarea,.brand strong,.hero h1,h2,.item-name,.footer-inner strong,.empty-cart strong,.promise-inner>div>span{font-family:var(--kitchen-font)}
+.hero h1,html[lang=kn] .hero h1{font-size:clamp(34px,4.6vw,64px);letter-spacing:-.025em;line-height:1.35;font-weight:700}
+.hero h1 em{font-style:normal;font-weight:700}
+h2,.item-name{font-weight:700;letter-spacing:0}
+html[lang=kn] .hero h1,html[lang=kn] h2,html[lang=kn] .item-name{letter-spacing:0;line-height:1.4}
+.kitchen-visual,html[lang=kn] .kitchen-visual{position:relative;display:flex;justify-content:flex-end;align-items:stretch;min-height:420px;aspect-ratio:1.03;padding:0;background:#21452e;isolation:isolate}
+.kitchen-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 47%;z-index:-2}
+.kitchen-visual::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,31,20,.25) 0%,transparent 24%,rgba(12,31,20,.63) 64%,rgba(12,31,20,.92) 100%)}
+.kitchen-caption{padding:clamp(22px,3vw,38px);color:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.kitchen-caption h2,html[lang=kn] .kitchen-caption h2{color:#fff;font-size:clamp(26px,3vw,42px);line-height:1.25;font-weight:700}
+.kitchen-caption p{color:#f3e8cb;letter-spacing:0}
+.kitchen-caption .veg-symbol{width:23px;height:23px;border-color:#f8f7e7;background:#0d3b24;border-radius:2px}
+.kitchen-caption .veg-symbol span{width:13px;height:13px;background:#f8f7e7}
+.kitchen-caption .button-outline{color:white;border-color:#fffcf5b8;background:#143d28cf;min-height:40px;padding:9px 15px}
+.kitchen-caption .button-outline:hover{background:#143d28}
+.kitchen-photo-note{position:absolute;right:16px;top:16px;padding:5px 9px;background:#153b28de;color:white;border-radius:6px;font-size:10px}
+html[lang=kn] .kitchen-photo-note [lang=en],html[lang=en] .kitchen-photo-note [lang=kn]{display:none}
+@media(max-width:650px){.hero h1,html[lang=kn] .hero h1{font-size:clamp(30px,7.4vw,44px)}.kitchen-visual,html[lang=kn] .kitchen-visual{min-height:310px;aspect-ratio:1.2}.kitchen-caption{padding:19px;gap:7px}.kitchen-caption h2,html[lang=kn] .kitchen-caption h2{font-size:27px}.kitchen-photo-note{right:12px;top:12px}}
