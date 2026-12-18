@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#143d28">
+<meta name="description" content="Fusion Taste Cloud Kitchen — Vegetarian morning tiffin and breakfast. Request your order on WhatsApp.">
+<title>Fusion Taste Cloud Kitchen (Veg Only)</title>
+<link rel="stylesheet" href="./styles.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#menu">Skip to menu</a>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="#" aria-label="Fusion Taste home"><span class="brand-mark" aria-hidden="true">✿</span><span><strong>Fusion Taste</strong><small>CLOUD KITCHEN · VEG ONLY</small></span></a>
+    <nav aria-label="Main navigation"><a href="#menu">Menu</a><a href="#about">About us</a></nav>
+    <button class="cart-trigger" id="open-cart" aria-label="Open order cart"><span>My order</span><span class="cart-count" id="cart-count">0</span></button>
+  </div>
+</header>
+<main>
+  <section class="hero container">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> HOMELY TASTE · FRESH &amp; HYGIENIC</p>
+      <h1>Made with love.<br><em>Served with devotion.</em></h1>
+      <p class="hero-description">Start your morning with our vegetarian tiffin menu. Choose a full plate of your favourite breakfast and order directly on WhatsApp.</p>
+      <div class="hero-actions"><a href="#menu" class="button button-primary">Explore our menu <span aria-hidden="true">↗</span></a><a class="button button-outline" href="https://wa.me/918867256096" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></div>
+      <div class="hero-note"><span class="dot"></span> Order directly. Confirm availability and price with us.</div>
+    </div>
+    <div class="hero-visual breakfast-visual"><span class="veg-symbol" aria-label="Vegetarian"><span></span></span><p>MORNING TIFFIN</p><h2>Fresh mornings.<br>Homely flavours.</h2><a class="button button-outline" href="#menu">View breakfast menu</a></div>
+  </section>
+  <section id="about" class="promise-band"><div class="container promise-inner">
+    <div><span aria-hidden="true">✿</span><div><strong>Pure &amp; simple</strong><small>Homely flavours</small></div></div>
+    <div><span aria-hidden="true">○</span><div><strong>Vegetarian only</strong><small>Morning tiffin</small></div></div>
+    <div><span aria-hidden="true">♡</span><div><strong>Made with devotion</strong><small>Simple, wholesome cooking</small></div></div>
+  </div></section>
+  <section id="menu" class="menu-section container">
+    <div class="section-head"><div><p class="eyebrow"><span></span> OUR MENU</p><h2>Morning tiffin menu.</h2><p>Choose your dishes and send us your order request.</p></div><span class="menu-count" id="menu-count">6 dishes</span></div>
+    <div class="filters" id="filters" aria-label="Filter menu"></div>
+    <div class="menu-grid" id="menu-grid"></div>
+    <noscript><p>Enable JavaScript to build an order, or contact us directly via WhatsApp.</p><a href="https://wa.me/918867256096">Chat on WhatsApp</a></noscript>
+  </section>
+  <section class="order-section container">
+    <div><p class="eyebrow"><span></span> HOW TO ORDER</p><h2>Good food is just a chat away.</h2></div>
+    <ol class="steps"><li><span>1</span><div><strong>Pick your favourites</strong><p>Add your dishes and quantities.</p></div></li><li><span>2</span><div><strong>Send your order</strong><p>Share your request through WhatsApp.</p></div></li><li><span>3</span><div><strong>Confirm with us</strong><p>We'll confirm the price, availability and fulfilment.</p></div></li></ol>
+    <a class="button button-primary" href="https://wa.me/918867256096" target="_blank" rel="noopener noreferrer">Contact us on WhatsApp <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+<footer class="footer"><div class="container footer-inner"><div><strong>Fusion Taste</strong><small>Cloud Kitchen · Fresh &amp; Hygienic</small></div><a href="https://wa.me/918867256096" target="_blank" rel="noopener noreferrer">+91 88672 56096</a><button type="button" class="admin-link" id="open-admin">Admin menu editor</button></div><div class="container disclaimer">Website preview · Orders are requests until confirmed by the kitchen.</div></footer>
+<div class="mobile-cart" id="mobile-cart" hidden><div><strong id="mobile-count">0 items</strong><small><span id="mobile-total"></span></small></div><button class="button button-primary" id="mobile-open">View order <span aria-hidden="true">→</span></button></div>
+<dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+  <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2 id="cart-title">My order</h2></div><button type="button" class="close-button" id="close-cart" aria-label="Close order cart">×</button></div>
+  <div class="drawer-body">
+    <div class="cart-items" id="cart-items"></div><div id="cart-total" class="cart-total"></div>
+    <form id="order-form">
+      <fieldset><legend>Order details</legend>
+      <label>Customer name<input id="customer-name" type="text" placeholder="Your name" maxlength="80" required autocomplete="name"></label>
+      <label>Fulfilment preference<select id="fulfilment" required><option value="Discuss with kitchen">Discuss with kitchen</option><option value="Pickup">Pickup</option><option value="Delivery">Delivery</option></select></label>
+      <label id="area-label" hidden>Delivery area / address<input id="area" type="text" placeholder="Area or address" maxlength="220" autocomplete="street-address"></label>
+      <label>Special instructions (optional)<textarea id="notes" rows="3" placeholder="Any preferences or requests?" maxlength="350"></textarea></label></fieldset>
+      <div class="checkout-note">Prices, delivery availability and timing will be confirmed on WhatsApp before the order is accepted. No payment is taken here.</div>
+      <button type="submit" class="button button-primary checkout-button" id="send-order">Send order on WhatsApp <span aria-hidden="true">↗</span></button>
+    </form>
+  </div>
+</dialog>
+<dialog class="cart-dialog admin-dialog" id="admin-dialog" aria-labelledby="admin-title">
+  <div class="drawer-head"><div><p class="eyebrow">FUSION TASTE</p><h2 id="admin-title">Manage menu</h2></div><button type="button" class="close-button" id="close-admin" aria-label="Close menu editor">×</button></div>
+  <div class="drawer-body">
+    <p class="admin-note">Preview editor: saves changes on this browser only. Export the updated menu and publish menu.json to your website to update all customers. This is not a secure login.</p>
+    <form id="item-form">
+      <fieldset><legend id="item-form-title">Add menu item</legend>
+      <label>Item name<input id="item-name" required maxlength="80" placeholder="e.g. Dosa"></label>
+      <label>Price per full plate (₹)<input id="item-price" type="number" min="1" max="99999" step="0.01" required value="50"></label>
+      <label>Description (optional)<input id="item-description" maxlength="200" placeholder="Short dish description"></label>
+      <button class="button button-primary" type="submit" id="save-item">Add item</button>
+      <button class="button button-outline" type="button" id="cancel-edit" hidden>Cancel edit</button>
+      </fieldset>
+    </form>
+    <h3>Current items</h3><div id="admin-items"></div>
+    <div class="admin-actions"><button class="button button-outline" type="button" id="export-menu">Export menu.json</button><button class="button button-outline" type="button" id="reset-menu">Use published menu</button></div>
+    <p id="admin-status" role="status"></p>
+  </div>
+</dialog>
+<div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
+</body>
+</html>

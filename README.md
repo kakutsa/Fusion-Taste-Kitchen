@@ -1,2 +1,39 @@
-# Fusion-Taste-Kitchen
-Fusion Taste Cloud Kitchen (Veg Only) — website, WhatsApp ordering and versioned source archives.
+# Fusion Taste Cloud Kitchen (Veg Only)
+Vegetarian morning tiffin website with a client-side cart, editable prices and WhatsApp order requests.
+
+## Run
+Serve the directory using `python3 -m http.server 8000`, then open http://localhost:8000.
+Opening index.html directly also works using the built-in default menu, but the separate published menu.json requires HTTP.
+No build step or backend is required for the static preview.
+
+## Menu
+Puri, Idli, Pohe (Avalakki), Uppittu, Shira, Rice Bath — ₹50 per full plate initially.
+The earlier Upwas dishes have been replaced by this requested morning menu. The original poster image remains in the source assets for reference only.
+
+## Admin menu editor
+1. Open **Admin menu editor** in the footer.
+2. Add a new vegetarian item with its price and optional description.
+3. Choose **Edit** beside an item to update its name, price or description.
+4. The customer menu and cart subtotal update immediately in this browser.
+5. Select **Export menu.json** and replace menu.json in the website repository, then publish the new commit for customers.
+
+This is a browser-local preview editor, **not a secure admin login or a shared database**. A visitor's local changes never change the published menu; all published prices are controlled by the repository owner. Clear local changes with **Use published menu**. A production admin login with real-time shared changes requires authenticated backend storage.
+
+## Orders
+The menu shows full-plate prices and calculated food subtotals. Customers choose quantities and send a pre-filled WhatsApp order request to +91 88672 56096 (existing number retained). The kitchen confirms availability, price, delivery charges and fulfilment separately.
+
+## Deploy
+GitHub Pages: place the files at the root of the repository, select main branch and root folder under Pages settings. All paths are relative. When modifying menu.json, republish via a commit.
+
+## Test
+Run `node test.js` for the menu, price editing, cart and WhatsApp message tests. No order is sent.
+
+## Before public launch
+Confirm the phone number, service area, business details, opening hours, and published prices.
+
+## Version archives
+- `cloud-kitchen-management.zip`: development backend starter.
+- `fusion-taste-cloud-kitchen-preview.zip`: original website preview.
+- `fusion-taste-cloud-kitchen-v2.zip`: exact Version 2 release archive.
+
+The active website source is at repository root. The reference poster is stored alongside it to simplify deployment.

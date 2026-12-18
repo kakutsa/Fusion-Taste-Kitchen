@@ -1,0 +1,8 @@
+[
+  {"id":"puri","name":"Puri","price":50,"description":"Golden puris."},
+  {"id":"idli","name":"Idli","price":50,"description":"Soft steamed idlis."},
+  {"id":"pohe","name":"Pohe (Avalakki)","price":50,"description":"A comforting flattened rice breakfast."},
+  {"id":"uppittu","name":"Uppittu","price":50,"description":"Traditional savoury semolina breakfast."},
+  {"id":"shira","name":"Shira","price":50,"description":"Sweet semolina dish."},
+  {"id":"rice-bath","name":"Rice Bath","price":50,"description":"Flavourful morning rice dish."}
+]

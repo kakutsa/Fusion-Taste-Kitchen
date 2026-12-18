@@ -1,0 +1,61 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const files = ['index.html','styles.css','app.js','menu-poster.jpg','menu.json'];
+for (const f of files) assert(fs.existsSync(path.join(__dirname,f)), f+' missing');
+const store = {};
+const elements = new Map();
+function element(id) {
+  if (!elements.has(id)) elements.set(id, {
+    textContent:'', innerHTML:'', hidden:false, value:'', dataset:{}, style:{},
+    handlers:{}, addEventListener(k,v){this.handlers[k]=v;}, append(){}, focus(){},
+    showModal(){this.open=true;}, close(){this.open=false;}, open:false
+  });
+  return elements.get(id);
+}
+let orderUrl='';
+const doc={getElementById:element,querySelectorAll:()=>[],createElement:()=>({style:{}}),addEventListener(){},body:{style:{}}};
+const context=vm.createContext({document:doc,window:{open(url){orderUrl=url;}},
+  localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v}});
+vm.runInContext(fs.readFileSync(path.join(__dirname,'app.js'),'utf8'),context);
+const run=code=>vm.runInContext(code,context);
+assert.equal(run('MENU.length'),6);
+assert.equal(element('cart-count').textContent,0);
+run("change('puri',1);change('puri',1);change('idli',1)");
+assert.equal(element('cart-count').textContent,3);
+assert.equal(JSON.parse(store['fusion-taste-order-v1']).puri,2);
+element('customer-name').value='Test customer';
+element('fulfilment').value='Delivery';
+element('area').value='Test area';
+element('notes').value='Test notes';
+element('order-form').handlers.submit({preventDefault(){}});
+assert(orderUrl.startsWith('https://wa.me/918867256096?text='));
+const msg=new URL(orderUrl).searchParams.get('text');
+assert(msg.includes('Puri x 2'));
+assert(msg.includes('Idli x 1'));
+assert(msg.includes('Delivery area/address: Test area'));
+assert(msg.includes('Notes: Test notes'));
+run("change('puri',-1);change('puri',-1);change('idli',-1)");
+assert.equal(element('cart-count').textContent,0);
+assert.equal(element('order-form').hidden,true);
+assert(msg.includes('Food subtotal: ₹150'));
+assert.equal(run('MENU.every(m=>m.price===50)'),true);
+element('item-name').value='Dosa';
+element('item-price').value='65';
+element('item-description').value='Crisp dosa';
+element('item-form').handlers.submit({preventDefault(){}});
+assert.equal(run('MENU.length'),7);
+assert.equal(run("MENU.find(m=>m.name==='Dosa').price"),65);
+run("editItem('puri')");
+element('item-price').value='55';
+element('item-form').handlers.submit({preventDefault(){}});
+assert.equal(run("MENU.find(m=>m.id==='puri').price"),55);
+assert.equal(JSON.parse(store['fusion-taste-menu-preview-v2']).length,7);
+assert(element('menu-grid').innerHTML.includes('₹55'));
+run("change('puri',2)");
+assert.equal(element('cart-total').textContent,'Food subtotal: ₹110');
+assert.equal(element('menu-count').textContent,'7 dishes');
+assert.equal(run("validMenu([{id:'x',name:'Bad',price:-5,description:''}])"),false);
+
+console.log('PASS: source files, menu data, admin add and edit, price totals, cart storage, checkout WhatsApp message and empty-cart state. No order sent.');
