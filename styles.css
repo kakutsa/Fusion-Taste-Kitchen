@@ -52,3 +52,7 @@ html[lang=kn] .hero h1,html[lang=kn] h2,html[lang=kn] .item-name{letter-spacing:
 .kitchen-photo-note{position:absolute;right:16px;top:16px;padding:5px 9px;background:#153b28de;color:white;border-radius:6px;font-size:10px}
 html[lang=kn] .kitchen-photo-note [lang=en],html[lang=en] .kitchen-photo-note [lang=kn]{display:none}
 @media(max-width:650px){.hero h1,html[lang=kn] .hero h1{font-size:clamp(30px,7.4vw,44px)}.kitchen-visual,html[lang=kn] .kitchen-visual{min-height:310px;aspect-ratio:1.2}.kitchen-caption{padding:19px;gap:7px}.kitchen-caption h2,html[lang=kn] .kitchen-caption h2{font-size:27px}.kitchen-photo-note{right:12px;top:12px}}
+
+/* Keep the image attribution clear of the curved upper-right edge. */
+.kitchen-photo-note{left:20px;right:auto;top:16px}
+@media(max-width:650px){.kitchen-photo-note{left:16px;right:auto;top:12px}}
