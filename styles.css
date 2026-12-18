@@ -80,3 +80,24 @@ html[lang=kn] .kitchen-photo-note [lang=en],html[lang=en] .kitchen-photo-note [l
 .subscription-copy p:not(.eyebrow){color:var(--muted);font-size:15px;margin:12px 0 20px}
 .subscription-section img{width:100%;height:100%;min-height:230px;max-height:350px;object-fit:cover}
 @media(max-width:650px){.subscription-section{grid-template-columns:1fr;margin-top:22px;border-radius:16px}.subscription-section img{max-height:190px;min-height:0}.subscription-copy{padding:22px}.category-heading{padding:12px 10px}.category-heading h3{font-size:17px}.category-heading span{font-size:10px}.category-chip{padding:8px 11px;font-size:11px;min-height:38px}.menu-sections{gap:24px}.menu-group{scroll-margin-top:85px}}
+
+/* All-day subscription and more legible Kannada typography. */
+html[lang=kn] body,html[lang=kn] button,html[lang=kn] input,html[lang=kn] select,html[lang=kn] textarea,html[lang=kn] .hero-description,html[lang=kn] .item-desc,html[lang=kn] .price small,html[lang=kn] .empty-cart strong{font-weight:700}
+html[lang=kn] p,html[lang=kn] small,html[lang=kn] .menu-count{line-height:1.65}
+.subscription-section{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:#e8eddb}
+.subscription-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;padding:clamp(22px,3vw,38px)}
+.subscription-copy h2{font-size:clamp(26px,3.3vw,43px);line-height:1.4}
+.subscription-copy .subscription-delivery{display:inline-block;margin:12px 0 0;padding:8px 13px;background:#16462c;color:#fff;border-radius:8px;font-size:clamp(14px,1.4vw,18px);font-weight:700}
+.subscription-copy p:not(.eyebrow):not(.subscription-delivery){color:#394b3b;line-height:1.75;margin:13px 0 20px}
+.subscription-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;width:100%}
+.subscription-phone{display:flex;flex-direction:column;gap:2px;color:var(--forest);font-size:12px;font-weight:700;line-height:1.6}
+.subscription-phone strong{font-size:19px;white-space:nowrap;letter-spacing:.015em}
+.subscription-phone:hover strong{text-decoration:underline}
+.subscription-meals{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.1fr 1fr;gap:6px;min-width:0;padding:7px 7px 7px 0}
+.subscription-meal{position:relative;margin:0;min-width:0;min-height:130px;overflow:hidden;border-radius:12px;background:var(--category-bg);isolation:isolate}
+.subscription-meal:first-child{grid-column:1/-1}
+.subscription-meal img{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;object-fit:cover;object-position:center 55%}
+.subscription-meal figcaption{position:absolute;bottom:0;left:0;right:0;padding:10px 12px;background:var(--category);color:white;font-size:14px;font-weight:700;line-height:1.4}
+@media(max-width:800px){.subscription-section{grid-template-columns:1fr}.subscription-meals{padding:0 12px 12px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr}.subscription-meal:first-child{grid-column:auto}.subscription-meal{min-height:145px}.subscription-meal figcaption{font-size:12px;padding:8px 6px;text-align:center}}
+@media(max-width:420px){.subscription-meals{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.subscription-meal:first-child{grid-column:1/-1}.subscription-meal{min-height:125px}.subscription-actions .button{width:100%}.subscription-phone{padding:3px 0}}
+

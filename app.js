@@ -266,8 +266,13 @@ const STATIC_TRANSLATIONS = {
 "ಬೆಳಿಗ್ಗೆಯಿಂದ ರಾತ್ರಿಯವರೆಗೆ ಶುದ್ಧ ಸಸ್ಯಾಹಾರಿ ಉತ್ತರ ಕರ್ನಾಟಕದ ಮನೆಯ ರುಚಿ. ನಿಮ್ಮ ನೆಚ್ಚಿನ ತಿಂಡಿ ಮತ್ತು ಊಟವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ, WhatsApp ಮೂಲಕ ಆರ್ಡರ್ ಮಾಡಿ.": "Homestyle vegetarian North Karnataka food from morning to night. Choose your favourites and order on WhatsApp.",
   "ದಿನವಿಡೀ ಸಸ್ಯಾಹಾರಿ": "Vegetarian all day",
   "ಪೂರ್ಣ ದಿನದ ಮೆನು": "Full-day menu",
-  "ಮಾಸಿಕ ಬೆಳಗಿನ ತಿಂಡಿ": "Monthly breakfast subscription",
-  "ಪ್ರತಿದಿನ ಮನೆಯ ರುಚಿ": "Homestyle breakfast every day",
+  "ಮಾಸಿಕ ಊಟದ ಚಂದಾದಾರಿಕೆ": "Monthly meal subscription",
+  "ಉಚಿತ ಮನೆ ವಿತರಣೆ": "FREE HOME DELIVERY",
+  "ವಿದ್ಯಾರ್ಥಿಗಳು, ಉದ್ಯೋಗಿಗಳು ಹಾಗೂ ಕುಟುಂಬಗಳಿಗೆ ಬೆಳಗಿನ ನಾಷ್ಟಾ, ಮಧ್ಯಾಹ್ನದ ಊಟ ಮತ್ತು ರಾತ್ರಿ ಊಟದ ಮಾಸಿಕ ಚಂದಾದಾರಿಕೆ. ದರ ಮತ್ತು ಸೇವೆಯ ವಿವರಗಳಿಗೆ ಸಂಪರ್ಕಿಸಿ.": "Monthly breakfast, lunch and dinner subscriptions for students, professionals and families. Contact us for pricing and service details.",
+  "WhatsApp ಮೂಲಕ ವಿಚಾರಿಸಿ": "Enquire on WhatsApp",
+  "ವಿಚಾರಣೆಗೆ ಕರೆ ಮಾಡಿ": "Enquire — call us",
+  "ಬೆಳಗಿನ ನಾಷ್ಟಾ": "Morning breakfast",
+  "ಪ್ರತಿದಿನ ಮನೆಯ ರುಚಿ": "Homestyle meals every day",
   "ವಿದ್ಯಾರ್ಥಿಗಳು, ಉದ್ಯೋಗಿಗಳು ಹಾಗೂ ಕುಟುಂಬಗಳಿಗೆ ನಿಯಮಿತ ಬೆಳಗಿನ ತಿಂಡಿಯ ಆಯ್ಕೆ. ದರ, ದಿನಗಳು ಮತ್ತು ವಿತರಣೆಯನ್ನು ನಮ್ಮೊಂದಿಗೆ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.": "A regular breakfast option for students, professionals and families. Ask us about pricing, days and delivery.",
   "ಚಂದಾದಾರಿಕೆ ವಿಚಾರಿಸಿ": "Enquire about subscription",
   "ವಿಭಾಗ": "Category",
@@ -562,6 +567,7 @@ $('export-menu').addEventListener('click',()=>{
   const url=URL.createObjectURL(new Blob([JSON.stringify(MENU,null,2)+'\n'],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download='menu.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
-captureStatic();$('language-toggle').addEventListener('click',()=>setLanguage(t('en','kn')));$('subscription-enquiry').addEventListener('click',()=>{const msg=t('ನಮಸ್ಕಾರ Fusion Taste! ಮಾಸಿಕ ಬೆಳಗಿನ ತಿಂಡಿ ಚಂದಾದಾರಿಕೆಯ ದರ, ಮೆನು, ದಿನಗಳು ಮತ್ತು ವಿತರಣೆಯ ವಿವರಗಳನ್ನು ತಿಳಿಸಿ.','Hello Fusion Taste! Please share monthly breakfast subscription pricing, menu, days and delivery options.');window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');});applyLanguage();
+captureStatic();$('language-toggle').addEventListener('click',()=>setLanguage(t('en','kn')));$('subscription-enquiry').addEventListener('click',()=>{const msg=t('ನಮಸ್ಕಾರ Fusion Taste! ಉಚಿತ ಮನೆ ವಿತರಣೆಯೊಂದಿಗೆ ಬೆಳಗಿನ ನಾಷ್ಟಾ, ಮಧ್ಯಾಹ್ನದ ಊಟ ಮತ್ತು ರಾತ್ರಿ ಊಟದ ಮಾಸಿಕ ಚಂದಾದಾರಿಕೆಯ ದರ, ಮೆನು ಮತ್ತು ಸೇವೆಯ ವಿವರಗಳನ್ನು ತಿಳಿಸಿ.','Hello Fusion Taste! Please share pricing, menu and service details for monthly breakfast, lunch and dinner subscriptions with free home delivery.');window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');});applyLanguage();
 if(typeof fetch==='function')fetch('./menu.json?v=fullmenu1',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Menu unavailable');return r.json();}).then(data=>{if(validMenu(data)){publishedMenu=mergePublished(localizeLegacy(data));if(!localMenu()){MENU=publishedMenu;refresh();}}}).catch(()=>{});
+
 
