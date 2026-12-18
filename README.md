@@ -44,3 +44,6 @@ Kannada is the default. Customers can switch to English (and back to ಕನ್�
 
 ## Menu photographs
 The six original menu items have local optimized JPEG assets. These are AI-generated illustrative food photos, not photographs of the kitchen's actual portions. New items have no photo until an asset and its association are added. The website displays a bilingual illustrative-photo notice.
+
+## Full-day menu
+The 23 entries are six breakfasts, three lunch meals, six evening snacks, five explicit combo choices and three dinner meals. Lunch and dinner share photos but have distinct order IDs; price and serving unit are shown in both languages and in the WhatsApp cart. Category accent colors distinguish each section. The monthly breakfast subscription opens a WhatsApp enquiry; pricing, schedule and delivery are not yet specified. All new dish photos are illustrative AI-generated images, not exact portions or photographs of actual kitchen products. The admin preview now supports category/serving unit selection. Existing preview edits migrate with newly added menu items.

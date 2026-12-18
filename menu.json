@@ -5,7 +5,10 @@
     "price": 50,
     "description": "ಗರಿಗರಿಯಾದ ಪೂರಿ.",
     "name_en": "Puri",
-    "description_en": "Golden puris."
+    "description_en": "Golden puris.",
+    "category": "breakfast",
+    "unit": "full-plate",
+    "photo": "puri"
   },
   {
     "id": "idli",
@@ -13,7 +16,10 @@
     "price": 50,
     "description": "ಮೃದುವಾದ ಹಬೆಯಲ್ಲಿ ಬೇಯಿಸಿದ ಇಡ್ಲಿ.",
     "name_en": "Idli",
-    "description_en": "Soft steamed idlis."
+    "description_en": "Soft steamed idlis.",
+    "category": "breakfast",
+    "unit": "full-plate",
+    "photo": "idli"
   },
   {
     "id": "pohe",
@@ -21,7 +27,10 @@
     "price": 50,
     "description": "ರುಚಿಯಾದ ಅವಲಕ್ಕಿ ಉಪಾಹಾರ.",
     "name_en": "Pohe (Avalakki)",
-    "description_en": "A comforting flattened rice breakfast."
+    "description_en": "A comforting flattened rice breakfast.",
+    "category": "breakfast",
+    "unit": "full-plate",
+    "photo": "pohe"
   },
   {
     "id": "uppittu",
@@ -29,7 +38,10 @@
     "price": 50,
     "description": "ರವೆಯಿಂದ ತಯಾರಿಸಿದ ರುಚಿಕರ ಉಪ್ಪಿಟ್ಟು.",
     "name_en": "Uppittu",
-    "description_en": "Traditional savoury semolina breakfast."
+    "description_en": "Traditional savoury semolina breakfast.",
+    "category": "breakfast",
+    "unit": "full-plate",
+    "photo": "uppittu"
   },
   {
     "id": "shira",
@@ -37,7 +49,10 @@
     "price": 50,
     "description": "ಸಿಹಿಯಾದ ರವೆಯ ತಿಂಡಿ.",
     "name_en": "Shira",
-    "description_en": "Sweet semolina dish."
+    "description_en": "Sweet semolina dish.",
+    "category": "breakfast",
+    "unit": "full-plate",
+    "photo": "shira"
   },
   {
     "id": "rice-bath",
@@ -45,6 +60,196 @@
     "price": 50,
     "description": "ರುಚಿಕರವಾದ ಅನ್ನದ ಉಪಾಹಾರ.",
     "name_en": "Rice Bath",
-    "description_en": "Flavourful morning rice dish."
+    "description_en": "Flavourful morning rice dish.",
+    "category": "breakfast",
+    "unit": "full-plate",
+    "photo": "rice-bath"
+  },
+  {
+    "id": "lunch-jolada-rotti",
+    "name": "ಜೋಳದ ರೊಟ್ಟಿ ಮತ್ತು ಪಲ್ಯ",
+    "price": 120,
+    "description": "ಉತ್ತರ ಕರ್ನಾಟಕದ ಜೋಳದ ರೊಟ್ಟಿ ಮತ್ತು ಪಲ್ಯ.",
+    "name_en": "Jolada Rotti & Palya",
+    "description_en": "North Karnataka jowar rotti with vegetable palya.",
+    "category": "lunch",
+    "unit": "meal",
+    "photo": "jolada-rotti"
+  },
+  {
+    "id": "lunch-chapati",
+    "name": "ಚಪಾತಿ ಮತ್ತು ಪಲ್ಯ",
+    "price": 120,
+    "description": "ಮೃದುವಾದ ಚಪಾತಿ ಮತ್ತು ಪಲ್ಯ.",
+    "name_en": "Chapati & Palya",
+    "description_en": "Soft chapati with vegetable palya.",
+    "category": "lunch",
+    "unit": "meal",
+    "photo": "chapati"
+  },
+  {
+    "id": "lunch-kadak-rotti",
+    "name": "ಕಡಕ್ ರೊಟ್ಟಿ ಮತ್ತು ಪಲ್ಯ",
+    "price": 120,
+    "description": "ಗರಿಗರಿಯಾದ ಕಡಕ್ ರೊಟ್ಟಿ ಮತ್ತು ಪಲ್ಯ.",
+    "name_en": "Kadak Rotti & Palya",
+    "description_en": "Crisp North Karnataka rotti with vegetable palya.",
+    "category": "lunch",
+    "unit": "meal",
+    "photo": "kadak-rotti"
+  },
+  {
+    "id": "mirchi-bajji",
+    "name": "ಮಿರ್ಚಿ ಬಜ್ಜಿ",
+    "price": 20,
+    "description": "ಹಸಿಮೆಣಸಿನಕಾಯಿ ಬಜ್ಜಿ.",
+    "name_en": "Mirchi Bajji",
+    "description_en": "Crispy green chilli fritters.",
+    "category": "snacks",
+    "unit": "four",
+    "photo": "mirchi-bajji"
+  },
+  {
+    "id": "kanda-bajji",
+    "name": "ಕಂದ ಬಜ್ಜಿ (ಈರುಳ್ಳಿ)",
+    "price": 20,
+    "description": "ಗರಿಗರಿಯಾದ ಈರುಳ್ಳಿ ಬಜ್ಜಿ.",
+    "name_en": "Kanda Bajji (Onion)",
+    "description_en": "Crispy onion fritters.",
+    "category": "snacks",
+    "unit": "four",
+    "photo": "kanda-bajji"
+  },
+  {
+    "id": "girmit",
+    "name": "ಗಿರ್ಮಿಟ್",
+    "price": 50,
+    "description": "ಉತ್ತರ ಕರ್ನಾಟಕದ ಖಾರ ಮಂಡಕ್ಕಿ.",
+    "name_en": "Girmit",
+    "description_en": "Spiced North Karnataka puffed rice.",
+    "category": "snacks",
+    "unit": "plate",
+    "photo": "girmit"
+  },
+  {
+    "id": "susala",
+    "name": "ಸುಸಲಾ",
+    "price": 50,
+    "description": "ಮಂಡಕ್ಕಿಯಿಂದ ತಯಾರಿಸಿದ ಉತ್ತರ ಕರ್ನಾಟಕದ ತಿಂಡಿ.",
+    "name_en": "Susala",
+    "description_en": "North Karnataka seasoned soaked puffed rice.",
+    "category": "snacks",
+    "unit": "plate",
+    "photo": "susala"
+  },
+  {
+    "id": "samosa",
+    "name": "ಸಮೋಸಾ",
+    "price": 30,
+    "description": "ರುಚಿಕರ ಆಲೂಗಡ್ಡೆ ಪೂರಣದ ಸಮೋಸಾ.",
+    "name_en": "Samosa",
+    "description_en": "Vegetarian potato samosa.",
+    "category": "snacks",
+    "unit": "plate",
+    "photo": "samosa"
+  },
+  {
+    "id": "kachori",
+    "name": "ಕಚೋರಿ",
+    "price": 30,
+    "description": "ಗರಿಗರಿಯಾದ ಸಸ್ಯಾಹಾರಿ ಕಚೋರಿ.",
+    "name_en": "Kachori",
+    "description_en": "Crispy vegetarian kachori.",
+    "category": "snacks",
+    "unit": "plate",
+    "photo": "kachori"
+  },
+  {
+    "id": "bajji-susala-mirchi",
+    "name": "ಮಿರ್ಚಿ ಬಜ್ಜಿ + ಸುಸಲಾ",
+    "price": 60,
+    "description": "ರುಚಿಯಾದ ಸಂಜೆ ಕಾಂಬೋ.",
+    "name_en": "Mirchi Bajji + Susala",
+    "description_en": "A tasty evening combo.",
+    "category": "combos",
+    "unit": "combo",
+    "photo": "bajji-susala-mirchi"
+  },
+  {
+    "id": "bajji-girmit-mirchi",
+    "name": "ಮಿರ್ಚಿ ಬಜ್ಜಿ + ಗಿರ್ಮಿಟ್",
+    "price": 60,
+    "description": "ರುಚಿಯಾದ ಸಂಜೆ ಕಾಂಬೋ.",
+    "name_en": "Mirchi Bajji + Girmit",
+    "description_en": "A tasty evening combo.",
+    "category": "combos",
+    "unit": "combo",
+    "photo": "bajji-girmit-mirchi"
+  },
+  {
+    "id": "bajji-susala-kanda",
+    "name": "ಕಂದ ಬಜ್ಜಿ + ಸುಸಲಾ",
+    "price": 60,
+    "description": "ರುಚಿಯಾದ ಸಂಜೆ ಕಾಂಬೋ.",
+    "name_en": "Kanda Bajji + Susala",
+    "description_en": "A tasty evening combo.",
+    "category": "combos",
+    "unit": "combo",
+    "photo": "bajji-susala-kanda"
+  },
+  {
+    "id": "bajji-girmit-kanda",
+    "name": "ಕಂದ ಬಜ್ಜಿ + ಗಿರ್ಮಿಟ್",
+    "price": 60,
+    "description": "ರುಚಿಯಾದ ಸಂಜೆ ಕಾಂಬೋ.",
+    "name_en": "Kanda Bajji + Girmit",
+    "description_en": "A tasty evening combo.",
+    "category": "combos",
+    "unit": "combo",
+    "photo": "bajji-girmit-kanda"
+  },
+  {
+    "id": "samosa-kachori",
+    "name": "ಸಮೋಸಾ + ಕಚೋರಿ",
+    "price": 50,
+    "description": "ಎರಡು ನೆಚ್ಚಿನ ತಿಂಡಿಗಳು ಒಂದೇ ಕಾಂಬೋದಲ್ಲಿ.",
+    "name_en": "Samosa + Kachori",
+    "description_en": "Two favourites in one combo.",
+    "category": "combos",
+    "unit": "combo",
+    "photo": "samosa-kachori"
+  },
+  {
+    "id": "dinner-jolada-rotti",
+    "name": "ಜೋಳದ ರೊಟ್ಟಿ ಮತ್ತು ಪಲ್ಯ",
+    "price": 120,
+    "description": "ಉತ್ತರ ಕರ್ನಾಟಕದ ಜೋಳದ ರೊಟ್ಟಿ ಮತ್ತು ಪಲ್ಯ.",
+    "name_en": "Jolada Rotti & Palya",
+    "description_en": "North Karnataka jowar rotti with vegetable palya.",
+    "category": "dinner",
+    "unit": "meal",
+    "photo": "jolada-rotti"
+  },
+  {
+    "id": "dinner-chapati",
+    "name": "ಚಪಾತಿ ಮತ್ತು ಪಲ್ಯ",
+    "price": 120,
+    "description": "ಮೃದುವಾದ ಚಪಾತಿ ಮತ್ತು ಪಲ್ಯ.",
+    "name_en": "Chapati & Palya",
+    "description_en": "Soft chapati with vegetable palya.",
+    "category": "dinner",
+    "unit": "meal",
+    "photo": "chapati"
+  },
+  {
+    "id": "dinner-kadak-rotti",
+    "name": "ಕಡಕ್ ರೊಟ್ಟಿ ಮತ್ತು ಪಲ್ಯ",
+    "price": 120,
+    "description": "ಗರಿಗರಿಯಾದ ಕಡಕ್ ರೊಟ್ಟಿ ಮತ್ತು ಪಲ್ಯ.",
+    "name_en": "Kadak Rotti & Palya",
+    "description_en": "Crisp North Karnataka rotti with vegetable palya.",
+    "category": "dinner",
+    "unit": "meal",
+    "photo": "kadak-rotti"
   }
 ]

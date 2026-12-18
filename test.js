@@ -20,7 +20,7 @@ const context=vm.createContext({document:doc,window:{open(url){orderUrl=url;}},
   localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v}});
 vm.runInContext(fs.readFileSync(path.join(__dirname,'app.js'),'utf8'),context);
 const run=code=>vm.runInContext(code,context);
-assert.equal(run('MENU.length'),6);
+assert.equal(run('MENU.length'),23);
 assert.equal(run('MENU[0].name'),'ಪೂರಿ');
 assert.equal(run('localizeLegacy([{...LEGACY_MENU[0],price:60}])[0].price'),60);
 assert.equal(run('localizeLegacy([{...LEGACY_MENU[0],price:60}])[0].name'),'ಪೂರಿ');
@@ -43,22 +43,22 @@ run("change('puri',-1);change('puri',-1);change('idli',-1)");
 assert.equal(element('cart-count').textContent,0);
 assert.equal(element('order-form').hidden,true);
 assert(msg.includes('ತಿಂಡಿಯ ಒಟ್ಟು ದರ: ₹150'));
-assert.equal(run('MENU.every(m=>m.price===50)'),true);
+assert.equal(run("MENU.filter(m=>m.category==='breakfast').every(m=>m.price===50)"),true);
 element('item-name').value='ದೋಸೆ';
 element('item-price').value='65';
 element('item-description').value='ಗರಿಗರಿಯಾದ ದೋಸೆ';
 element('item-form').handlers.submit({preventDefault(){}});
-assert.equal(run('MENU.length'),7);
+assert.equal(run('MENU.length'),24);
 assert.equal(run("MENU.find(m=>m.name==='ದೋಸೆ').price"),65);
 run("editItem('puri')");
 element('item-price').value='55';
 element('item-form').handlers.submit({preventDefault(){}});
 assert.equal(run("MENU.find(m=>m.id==='puri').price"),55);
-assert.equal(JSON.parse(store['fusion-taste-menu-preview-v2']).length,7);
+assert.equal(JSON.parse(store['fusion-taste-menu-preview-v2']).length,24);
 assert(element('menu-grid').innerHTML.includes('₹55'));
 run("change('puri',2)");
 assert.equal(element('cart-total').textContent,'ತಿಂಡಿಯ ಒಟ್ಟು ದರ: ₹110');
-assert.equal(element('menu-count').textContent,'7 ತಿಂಡಿಗಳು');
+assert.equal(element('menu-count').textContent,'24 ತಿಂಡಿಗಳು');
 assert.equal(run("validMenu([{id:'x',name:'Bad',price:-5,description:''}])"),false);
 
 console.log('PASS: source files, menu data, admin add and edit, price totals, cart storage, checkout WhatsApp message and empty-cart state. No order sent.');
@@ -89,8 +89,25 @@ run("setLanguage('en')");
 assert(element('menu-grid').innerHTML.includes('Crispy dosa'));
 console.log('PASS: Kannada/English menu, stored language, unchanged cart, both checkout languages and bilingual custom items. No order sent.');
 
-for(const id of ['puri','idli','pohe','uppittu','shira','rice-bath']){
+for(const id of new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'menu.json'),'utf8')).map(m=>m.photo))){
   assert(fs.existsSync(path.join(__dirname,'food-'+id+'.jpg')));
   assert(element('menu-grid').innerHTML.includes('food-'+id+'.jpg'));
 }
-console.log('PASS: all six meal photographs included in menu.');
+console.log('PASS: all menu photographs included in menu.');
+
+const published=JSON.parse(fs.readFileSync(path.join(__dirname,'menu.json'),'utf8'));
+assert.equal(published.length,23);
+assert.deepEqual(['breakfast','lunch','snacks','combos','dinner'].map(cat=>published.filter(m=>m.category===cat).length),[6,3,6,5,3]);
+assert(published.filter(m=>['lunch','dinner'].includes(m.category)).every(m=>m.price===120&&m.unit==='meal'));
+assert.equal(published.find(m=>m.id==='mirchi-bajji').price,20);
+assert.equal(published.find(m=>m.id==='kanda-bajji').unit,'four');
+assert.deepEqual(published.filter(m=>m.category==='combos').map(m=>m.price).sort(),[50,60,60,60,60]);
+assert.equal(run('mergePublished([{...DEFAULT_MENU[0],price:65}]).length'),23);
+run("change('puri',-2);change('lunch-jolada-rotti',1);change('dinner-jolada-rotti',1);change('mirchi-bajji',1);change('bajji-girmit-kanda',1);");
+assert.equal(element('cart-total').textContent,'Food subtotal: ₹320');
+element('order-form').handlers.submit({preventDefault(){}});
+const multi=new URL(orderUrl).searchParams.get('text');
+assert(multi.includes('Afternoon meals')&&multi.includes('Night meals')&&multi.includes('4 pieces')&&multi.includes('One combo'));
+element('subscription-enquiry').handlers.click();
+assert(new URL(orderUrl).searchParams.get('text').includes('monthly breakfast subscription pricing'));
+console.log('PASS: full-day menu, price, units, distinct lunch/dinner orders, combos, and subscription enquiry.');
