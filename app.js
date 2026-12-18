@@ -263,6 +263,22 @@ const t=(kn,en)=>language==='en'?en:kn;
 const itemName=m=>language==='en'?(m.name_en||m.name):m.name;
 const itemDescription=m=>language==='en'?(m.description_en||m.description):m.description;
 const STATIC_TRANSLATIONS = {
+  "ಉತ್ತರ ಕರ್ನಾಟಕದ ರುಚಿ.": "North Karnataka flavours.",
+  "ಮನೆಯ ಅಡುಗೆಯ ಸವಿ.": "The taste of home.",
+  "ಮಾಸಿಕ ಚಂದಾದಾರಿಕೆ · ಉಚಿತ ಮನೆ ವಿತರಣೆ": "Monthly subscription · free home delivery",
+  "ಮಾಸಿಕ ಚಂದಾದಾರಿಕೆ": "Monthly subscription",
+  "ತಿಂಡಿ ಹುಡುಕಿ": "Search food",
+  "ಹುಡುಕಾಟ ತೆರವುಗೊಳಿಸಿ": "Clear search",
+  "ನಮ್ಮ ಆಯ್ಕೆ": "Kitchen picks",
+  "ಇಂದಿನ ವಿಶೇಷ": "Today's special",
+  "ಎಲ್ಲಾ ತಿಂಡಿಗಳು": "All dishes",
+  "ನಿಮ್ಮ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ತಿಂಡಿ ಸಿಗಲಿಲ್ಲ.": "No dishes match your search.",
+  "ಸಂಪರ್ಕಿಸಿ": "Contact",
+  "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ": "Mobile number",
+  "ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ": "Your mobile number",
+  "ಸರಿಯಾದ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.": "Enter a valid mobile number.",
+  "ಹೆಚ್ಚು ಮಾರಾಟವಾದ ತಿಂಡಿ (ದೃಢೀಕರಿಸಿದಾಗ ಮಾತ್ರ)": "Mark as best seller (only when verified)",
+
 "ಬೆಳಿಗ್ಗೆಯಿಂದ ರಾತ್ರಿಯವರೆಗೆ ಶುದ್ಧ ಸಸ್ಯಾಹಾರಿ ಉತ್ತರ ಕರ್ನಾಟಕದ ಮನೆಯ ರುಚಿ. ನಿಮ್ಮ ನೆಚ್ಚಿನ ತಿಂಡಿ ಮತ್ತು ಊಟವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ, WhatsApp ಮೂಲಕ ಆರ್ಡರ್ ಮಾಡಿ.": "Homestyle vegetarian North Karnataka food from morning to night. Choose your favourites and order on WhatsApp.",
   "ದಿನವಿಡೀ ಸಸ್ಯಾಹಾರಿ": "Vegetarian all day",
   "ಪೂರ್ಣ ದಿನದ ಮೆನು": "Full-day menu",
@@ -452,24 +468,23 @@ function control(id){
   if(!q)return '<button class="add-button" type="button" data-change="1" data-id="'+id+'">'+t('ಸೇರಿಸಿ +','Add +')+'</button>';
   return '<div class="stepper"><button type="button" class="quantity-button" data-id="'+id+'" data-change="-1" aria-label="'+t('ಪ್ರಮಾಣ ಕಡಿಮೆ ಮಾಡಿ','Decrease quantity')+'">−</button><span>'+q+'</span><button type="button" class="quantity-button" data-id="'+id+'" data-change="1" aria-label="'+t('ಪ್ರಮಾಣ ಹೆಚ್ಚಿಸಿ','Increase quantity')+'" '+(q>=99?'disabled':'')+'>+</button></div>';
 }
-function renderFilters(){
-  $('filters').innerHTML=CATEGORIES.filter(c=>MENU.some(m=>categoryId(m)===c[0])).map(([id,kn,en])=>'<a class="category-chip theme-'+id+'" href="#menu-'+id+'">'+t(kn,en)+'</a>').join('')+'<a class="category-chip subscription-chip" href="#subscription">'+t('ಮಾಸಿಕ ಚಂದಾದಾರಿಕೆ','Monthly subscription')+'</a>';
-}
-function menuPhoto(m){
-  const photo=m.photo||DEFAULT_MENU.find(x=>x.id===m.id)?.photo;
-  if(!PHOTO_IDS.has(photo))return '';
-  return '<div class="item-photo"><img src="./food-'+photo+'.jpg" alt="'+esc(itemName(m))+'" loading="lazy" decoding="async" width="750" height="500"></div>';
-}
-function renderMenu(){
-  $('menu-count').textContent=MENU.length+' '+t('ತಿಂಡಿಗಳು','items');
-  renderFilters();
-  $('menu-grid').innerHTML=CATEGORIES.map(([id,kn,en])=>{
-    const items=MENU.filter(m=>categoryId(m)===id);
-    if(!items.length)return '';
-    const heading=t(kn,en)+(id==='lunch'||id==='dinner'?' · '+t('ಉತ್ತರ ಕರ್ನಾಟಕದ ಊಟ','North Karnataka meals'):'');
-    return '<section class="menu-group theme-'+id+'" id="menu-'+id+'"><div class="category-heading"><h3>'+heading+'</h3><span>'+items.length+' '+t('ತಿಂಡಿಗಳು','items')+'</span></div><div class="menu-grid">'+items.map(m=>'<article class="item-card">'+menuPhoto(m)+'<div class="item-body"><div class="item-category">'+t('ಸಸ್ಯಾಹಾರಿ','Vegetarian')+' · '+esc(categoryName(m))+'</div><h4 class="item-name">'+esc(itemName(m))+'</h4><p class="item-desc">'+esc(itemDescription(m))+'</p><div class="item-bottom"><span class="price">'+money(m.price)+' <small>'+esc(unitName(m))+'</small></span><div data-controls="'+m.id+'">'+control(m.id)+'</div></div></div></article>').join('')+'</div></section>';
-  }).join('');
-}
+let selectedCategory='all',searchQuery='';
+const PICK_IDS=['girmit','lunch-jolada-rotti','mirchi-bajji','idli'];
+const SPECIAL_IDS=['bajji-girmit-mirchi','bajji-susala-kanda','samosa-kachori'];
+function normalizeSearch(v){return String(v||'').normalize('NFKC').toLowerCase().trim();}
+function matchingMenu(){const terms=normalizeSearch(searchQuery).split(/\s+/).filter(Boolean);return MENU.filter(m=>{
+if(selectedCategory!=='all'&&categoryId(m)!==selectedCategory)return false;
+const cat=CATEGORIES.find(c=>c[0]===categoryId(m))||[];
+const extra=m.id.includes('jolada')?'jowar jolad roti rotti':m.id==='pohe'?'poha pohe avalakki':m.id==='susala'?'susla susala':m.id.includes('girmit')?'mandakki puffed rice':'';
+return terms.every(term=>normalizeSearch([m.name,m.name_en,m.description,m.description_en,m.id.replace(/-/g,' '),...cat,extra].join(' ')).includes(term));});}
+function renderFilters(){const f=$('filters'),left=f.scrollLeft||0;const cats=[['all','ಎಲ್ಲಾ','All'],...CATEGORIES.filter(c=>MENU.some(m=>categoryId(m)===c[0]))];f.innerHTML=cats.map(([id,kn,en])=>'<button type="button" class="category-chip theme-'+id+'" data-category="'+id+'" aria-pressed="'+(selectedCategory===id)+'">'+t(kn,en)+'</button>').join('')+'<a class="category-chip subscription-chip" href="#subscription">'+t('ಮಾಸಿಕ ಚಂದಾದಾರಿಕೆ','Monthly subscription')+'</a>';f.scrollLeft=left;}
+function menuPhoto(m){const photo=m.photo||DEFAULT_MENU.find(x=>x.id===m.id)?.photo;if(!PHOTO_IDS.has(photo))return '<div class="item-photo photo-placeholder"><span class="veg-symbol" aria-hidden="true"><span></span></span></div>';return '<div class="item-photo"><img src="./food-'+photo+'.jpg" alt="'+esc(itemName(m))+'" loading="lazy" decoding="async" width="750" height="500"></div>';}
+function itemCard(m,featured=false){const badge=m.bestSeller===true?'<span class="best-badge">'+t('ಹೆಚ್ಚು ಮಾರಾಟ','Best seller')+'</span>':'';return '<article class="item-card'+(featured?' featured-card':'')+'">'+menuPhoto(m)+badge+'<div class="item-body"><div class="item-category"><span class="veg-symbol" aria-label="'+t('ಸಸ್ಯಾಹಾರಿ','Vegetarian')+'"><span></span></span>'+esc(categoryName(m))+'</div><h4 class="item-name">'+esc(itemName(m))+'</h4><p class="item-desc">'+esc(itemDescription(m))+'</p><div class="item-bottom"><span class="price">'+money(m.price)+' <small>'+esc(unitName(m))+'</small></span><div data-controls="'+m.id+'">'+control(m.id)+'</div></div></div></article>';}
+function renderFeatured(){const actual=MENU.filter(m=>m.bestSeller===true);const picks=actual.length?actual:PICK_IDS.map(id=>MENU.find(m=>m.id===id)).filter(Boolean);$('best-heading').textContent=actual.length?t('ಹೆಚ್ಚು ಮಾರಾಟವಾದ ತಿಂಡಿಗಳು','Best sellers'):t('ನಮ್ಮ ಆಯ್ಕೆ','Kitchen picks');$('best-grid').innerHTML=picks.map(m=>itemCard(m,true)).join('');$('special-grid').innerHTML=SPECIAL_IDS.map(id=>MENU.find(m=>m.id===id)).filter(Boolean).map(m=>itemCard(m,true)).join('');$('featured-sections').hidden=selectedCategory!=='all'||!!searchQuery.trim();}
+function renderMenu(){const matching=matchingMenu();$('menu-count').textContent=matching.length+' '+t('ತಿಂಡಿಗಳು','items');$('search-empty').hidden=matching.length>0;$('clear-search').hidden=!searchQuery;$('all-menu-heading').hidden=selectedCategory!=='all'||!!searchQuery.trim();renderFilters();renderFeatured();$('menu-grid').innerHTML=CATEGORIES.map(([id,kn,en])=>{const items=matching.filter(m=>categoryId(m)===id);if(!items.length)return '';const heading=t(kn,en)+(id==='lunch'||id==='dinner'?' · '+t('ಉತ್ತರ ಕರ್ನಾಟಕದ ಊಟ','North Karnataka meals'):'');return '<section class="menu-group theme-'+id+'" id="menu-'+id+'"><div class="category-heading"><h3>'+heading+'</h3><span>'+items.length+' '+t('ತಿಂಡಿಗಳು','items')+'</span></div><div class="menu-grid">'+items.map(m=>itemCard(m)).join('')+'</div></section>';}).join('');}
+$('food-search').addEventListener('input',e=>{searchQuery=e.target.value;renderMenu();});
+$('clear-search').addEventListener('click',()=>{$('food-search').value='';searchQuery='';renderMenu();$('food-search').focus();});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-category]');if(!b)return;selectedCategory=b.dataset.category;renderMenu();if(document.querySelector)document.querySelector('#filters [data-category="'+selectedCategory+'"]')?.focus({preventScroll:true});});
 function renderCart(){
   const chosen=MENU.filter(m=>cart[m.id]);
   const count=chosen.reduce((sum,m)=>sum+cart[m.id],0);
@@ -489,7 +504,12 @@ function change(id,delta){
   const q=Math.max(0,Math.min(99,(cart[id]||0)+delta));
   if(q)cart[id]=q;else delete cart[id];
   try{localStorage.setItem(storageKey,JSON.stringify(cart));}catch{}
-  renderCart();$('announcement').textContent=itemName(item)+': '+q+t(' ಆಯ್ಕೆ ಮಾಡಲಾಗಿದೆ',' selected');
+  const focus=document.activeElement,focused=focus?.dataset?.id===id?focus.dataset.change:null,scope=focus?.closest?.('.item-card,.cart-item'),container=scope?.parentElement,position=scope&&container?[...container.children].indexOf(scope):-1;
+  renderCart();
+  const nextScope=position>=0?container?.children[position]:null;
+  if(focused&&nextScope){const buttons=[...nextScope.querySelectorAll('[data-id="'+id+'"]')];(buttons.find(el=>el.dataset.change===focused&&!el.disabled)||buttons[0])?.focus({preventScroll:true});}
+  for(const el of document.querySelectorAll('[data-controls="'+id+'"]')){el.classList?.remove('cart-pop');void el.offsetWidth;el.classList?.add('cart-pop');}
+  $('announcement').textContent=itemName(item)+': '+q+t(' ಆಯ್ಕೆ ಮಾಡಲಾಗಿದೆ',' selected');
 }
 document.addEventListener('click',event=>{
   const b=event.target.closest('button[data-change]');
@@ -499,9 +519,11 @@ document.addEventListener('click',event=>{
 function openCart(){if(!dialog.open){dialog.showModal();document.body.style.overflow='hidden';$('close-cart').focus();}}
 $('open-cart').addEventListener('click',openCart);
 $('mobile-open').addEventListener('click',openCart);
+$('floating-whatsapp').addEventListener('click',()=>{if(MENU.some(m=>cart[m.id]))openCart();else window.open('https://wa.me/'+PHONE,'_blank','noopener,noreferrer');});
 $('close-cart').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{document.body.style.overflow='';});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close();}});
+$('customer-phone').addEventListener('input',()=>{$('phone-error').hidden=true;$('customer-phone').removeAttribute?.('aria-invalid');});
 $('fulfilment').addEventListener('change',()=>{
   const delivery=$('fulfilment').value==='Delivery';
   $('area-label').hidden=!delivery;
@@ -513,10 +535,16 @@ $('order-form').addEventListener('submit',e=>{
   if(!chosen.length)return;
   const name=$('customer-name').value.trim();
   if(!name){$('customer-name').focus();return;}
+  const phone=$('customer-phone').value.trim();
+  const digits=phone.replace(/[^0-9]/g,'');
+  const validPhone=/^\+?[0-9 ()-]+$/.test(phone)&&digits.length>=10&&digits.length<=15;
+  $('phone-error').hidden=validPhone;
+  if(!validPhone){$('customer-phone').setAttribute?.('aria-invalid','true');$('customer-phone').focus();return;}
+  $('customer-phone').removeAttribute?.('aria-invalid');
   const fulfilment=$('fulfilment').value;
   const area=$('area').value.trim();
   if(fulfilment==='Delivery'&&!area){$('area').focus();return;}
-  const lines=[t('ನಮಸ್ಕಾರ Fusion Taste! ನಾನು ಕೆಳಗಿನ ತಿಂಡಿಗಳನ್ನು ಆರ್ಡರ್ ಮಾಡಲು ಬಯಸುತ್ತೇನೆ.','Hello Fusion Taste! I would like to order the following items.'),'',t('*ಆರ್ಡರ್ ವಿವರಗಳು:*','*Order details:*'),...chosen.map(m=>'- '+itemName(m)+' x '+cart[m.id]+' ('+categoryName(m)+' · '+unitName(m)+') @ '+money(m.price)+' = '+money(m.price*cart[m.id])),'',t('ತಿಂಡಿಯ ಒಟ್ಟು ದರ: ','Food subtotal: ')+money(total(chosen)),'',t('ಹೆಸರು: ','Name: ')+name,t('ಪಡೆಯುವ ವಿಧಾನ: ','Fulfilment: ')+({'Delivery':t('ಮನೆಗೆ ವಿತರಣೆ','Delivery'),'Pickup':t('ನೀವೇ ಬಂದು ಪಡೆಯುವುದು','Pickup'),'Discuss with kitchen':t('ಅಡುಗೆಮನೆಯೊಂದಿಗೆ ಚರ್ಚಿಸಿ','Discuss with kitchen')}[fulfilment]||fulfilment)];
+  const lines=[t('ನಮಸ್ಕಾರ Fusion Taste! ನಾನು ಕೆಳಗಿನ ತಿಂಡಿಗಳನ್ನು ಆರ್ಡರ್ ಮಾಡಲು ಬಯಸುತ್ತೇನೆ.','Hello Fusion Taste! I would like to order the following items.'),'',t('*ಆರ್ಡರ್ ವಿವರಗಳು:*','*Order details:*'),...chosen.map(m=>'- '+itemName(m)+' x '+cart[m.id]+' ('+categoryName(m)+' · '+unitName(m)+') @ '+money(m.price)+' = '+money(m.price*cart[m.id])),'',t('ತಿಂಡಿಯ ಒಟ್ಟು ದರ: ','Food subtotal: ')+money(total(chosen)),'',t('ಹೆಸರು: ','Name: ')+name,t('ಮೊಬೈಲ್ ಸಂಖ್ಯೆ: ','Mobile number: ')+phone,t('ಪಡೆಯುವ ವಿಧಾನ: ','Fulfilment: ')+({'Delivery':t('ಮನೆಗೆ ವಿತರಣೆ','Delivery'),'Pickup':t('ನೀವೇ ಬಂದು ಪಡೆಯುವುದು','Pickup'),'Discuss with kitchen':t('ಅಡುಗೆಮನೆಯೊಂದಿಗೆ ಚರ್ಚಿಸಿ','Discuss with kitchen')}[fulfilment]||fulfilment)];
   if(fulfilment==='Delivery')lines.push(t('ವಿತರಣೆಯ ಪ್ರದೇಶ/ವಿಳಾಸ: ','Delivery area/address: ')+area);
   const notes=$('notes').value.trim();if(notes)lines.push(t('ಸೂಚನೆಗಳು: ','Notes: ')+notes);
   lines.push('',t('ದಯವಿಟ್ಟು ಲಭ್ಯತೆ, ದರ, ವಿತರಣೆ ಮತ್ತು ಒಟ್ಟು ಮೊತ್ತವನ್ನು ಖಚಿತಪಡಿಸಿ. ಧನ್ಯವಾದಗಳು!','Please confirm availability, price, delivery and total. Thank you!'));
@@ -535,10 +563,12 @@ function updateFormLabels(){
 }
 function resetForm(){
   editingId=null;for(const id of ['item-name','item-name-en','item-description','item-description-en'])$(id).value='';
+  $('item-best').checked=false;
   $('item-price').value='50';$('item-category').value='breakfast';$('item-unit').value='full-plate';updateFormLabels();$('cancel-edit').hidden=true;
 }
 function editItem(id){
   const m=MENU.find(x=>x.id===id);if(!m)return;
+  $('item-best').checked=m.bestSeller===true;
   editingId=id;$('item-name').value=m.name;$('item-name-en').value=m.name_en||'';$('item-price').value=m.price;$('item-category').value=categoryId(m);$('item-unit').value=unitId(m);$('item-description').value=m.description;$('item-description-en').value=m.description_en||'';updateFormLabels();$('cancel-edit').hidden=false;$('item-name').focus();
 }
 function saveMenu(next){
@@ -552,7 +582,7 @@ $('item-form').addEventListener('submit',e=>{
   const name=$('item-name').value.trim(), price=Math.round(Number($('item-price').value)*100)/100, description=$('item-description').value.trim();
   if(!name||!Number.isFinite(price)||price<1||price>99999){$('admin-status').textContent=t('ಹೆಸರು ಮತ್ತು ಸರಿಯಾದ ದರ ನಮೂದಿಸಿ.','Enter a name and valid price.');return;}
   const id=editingId||'item-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
-  const item={...MENU.find(m=>m.id===id),id,name,price,description,category:$('item-category').value||'breakfast',unit:$('item-unit').value||'full-plate',name_en:$('item-name-en').value.trim(),description_en:$('item-description-en').value.trim()};
+  const item={...MENU.find(m=>m.id===id),id,name,price,description,category:$('item-category').value||'breakfast',unit:$('item-unit').value||'full-plate',name_en:$('item-name-en').value.trim(),description_en:$('item-description-en').value.trim(),bestSeller:$('item-best').checked===true};
   if(saveMenu(editingId?MENU.map(m=>m.id===id?item:m):[...MENU,item])){resetForm();$('admin-status').textContent=t('ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ. ಪ್ರಕಟಿಸಲು ರಫ್ತು ಮಾಡಿ.','Saved in this browser. Export to publish.');}
 });
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-edit]');if(b)editItem(b.dataset.edit);});
@@ -569,5 +599,6 @@ $('export-menu').addEventListener('click',()=>{
 });
 captureStatic();$('language-toggle').addEventListener('click',()=>setLanguage(t('en','kn')));$('subscription-enquiry').addEventListener('click',()=>{const msg=t('ನಮಸ್ಕಾರ Fusion Taste! ಉಚಿತ ಮನೆ ವಿತರಣೆಯೊಂದಿಗೆ ಬೆಳಗಿನ ನಾಷ್ಟಾ, ಮಧ್ಯಾಹ್ನದ ಊಟ ಮತ್ತು ರಾತ್ರಿ ಊಟದ ಮಾಸಿಕ ಚಂದಾದಾರಿಕೆಯ ದರ, ಮೆನು ಮತ್ತು ಸೇವೆಯ ವಿವರಗಳನ್ನು ತಿಳಿಸಿ.','Hello Fusion Taste! Please share pricing, menu and service details for monthly breakfast, lunch and dinner subscriptions with free home delivery.');window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');});applyLanguage();
 if(typeof fetch==='function')fetch('./menu.json?v=fullmenu1',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Menu unavailable');return r.json();}).then(data=>{if(validMenu(data)){publishedMenu=mergePublished(localizeLegacy(data));if(!localMenu()){MENU=publishedMenu;refresh();}}}).catch(()=>{});
+
 
 

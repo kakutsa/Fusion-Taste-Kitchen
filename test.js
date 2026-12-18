@@ -29,6 +29,7 @@ run("change('puri',1);change('puri',1);change('idli',1)");
 assert.equal(element('cart-count').textContent,3);
 assert.equal(JSON.parse(store['fusion-taste-order-v1']).puri,2);
 element('customer-name').value='Test customer';
+element('customer-phone').value='9999999999';
 element('fulfilment').value='Delivery';
 element('area').value='Test area';
 element('notes').value='Test notes';
@@ -36,6 +37,7 @@ element('order-form').handlers.submit({preventDefault(){}});
 assert(orderUrl.startsWith('https://wa.me/918867256096?text='));
 const msg=new URL(orderUrl).searchParams.get('text');
 assert(msg.includes('ಪೂರಿ x 2'));
+assert(msg.includes('ಮೊಬೈಲ್ ಸಂಖ್ಯೆ: 9999999999'));
 assert(msg.includes('ಇಡ್ಲಿ x 1'));
 assert(msg.includes('ವಿತರಣೆಯ ಪ್ರದೇಶ/ವಿಳಾಸ: Test area'));
 assert(msg.includes('ಸೂಚನೆಗಳು: Test notes'));
@@ -119,3 +121,21 @@ assert(html.includes('ಉಚಿತ ಮನೆ ವಿತರಣೆ'));
 assert.equal((html.match(/<figure class="subscription-meal /g)||[]).length,3);
 console.log('PASS: full-day menu, price, units, distinct lunch/dinner orders, combos, and subscription enquiry.');
 
+
+
+run("searchQuery='girmit';renderMenu()");
+assert(run('matchingMenu().length')>=1);
+assert(element('menu-grid').innerHTML.includes('food-girmit.jpg'));
+run("searchQuery='ಅವಲಕ್ಕಿ';renderMenu()");
+assert.equal(run('matchingMenu().length'),1);
+run("searchQuery='impossible-no-item';renderMenu()");
+assert.equal(element('search-empty').hidden,false);
+run("searchQuery='';selectedCategory='lunch';renderMenu()");
+assert.equal(run('matchingMenu().length'),3);
+run("selectedCategory='all';renderMenu()");
+assert.equal(run('matchingMenu().length'),25);
+assert(!element('best-grid').innerHTML.includes('best-badge'));
+element('customer-phone').value='123';orderUrl='';
+element('order-form').handlers.submit({preventDefault(){}});
+assert.equal(orderUrl,'');assert.equal(element('phone-error').hidden,false);
+console.log('PASS: bilingual search, category filtering, honest kitchen picks and mobile validation.');
