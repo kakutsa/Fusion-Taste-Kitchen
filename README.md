@@ -38,3 +38,6 @@ Confirm the phone number, service area, business details, opening hours, and pub
 - `fusion-taste-cloud-kitchen-v2.zip`: exact Version 2 release archive.
 
 The active website source is at repository root. The reference poster is stored alongside it to simplify deployment.
+
+## Kannada / English
+Kannada is the default. Customers can switch to English (and back to ಕನ್ನಡ) in the header; their preference and cart are preserved in browser storage. Menu, checkout, WhatsApp order text and menu administration are translated. Add Kannada and English item names and descriptions in the admin preview; the same price applies to both languages. Missing English item translations fall back to the Kannada entry. Export the bilingual menu.json and publish to make admin changes visible to all customers.

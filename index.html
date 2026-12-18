@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#143d28">
 <meta name="description" content="Fusion Taste Cloud Kitchen — ಶುದ್ಧ ಸಸ್ಯಾಹಾರಿ ಬೆಳಗಿನ ತಿಂಡಿ. WhatsApp ಮೂಲಕ ಆರ್ಡರ್ ಮಾಡಿ.">
 <title>Fusion Taste Cloud Kitchen | ಶುದ್ಧ ಸಸ್ಯಾಹಾರಿ</title>
-<link rel="stylesheet" href="./styles.css?v=kn1">
-<script src="./app.js?v=kn1" defer></script>
+<link rel="stylesheet" href="./styles.css?v=bilingual1">
+<script src="./app.js?v=bilingual1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#menu">ತಿಂಡಿಗಳ ಪಟ್ಟಿಗೆ ಹೋಗಿ</a>
@@ -15,7 +15,7 @@
   <div class="container nav-inner">
     <a class="brand" href="#" aria-label="Fusion Taste ಮುಖಪುಟ"><span class="brand-mark" aria-hidden="true">✿</span><span><strong>Fusion Taste</strong><small>ಕ್ಲೌಡ್ ಕಿಚನ್ · ಸಸ್ಯಾಹಾರಿ</small></span></a>
     <nav aria-label="ಮುಖ್ಯ ಸಂಚರಣೆ"><a href="#menu">ತಿಂಡಿಗಳ ಪಟ್ಟಿ</a><a href="#about">ನಮ್ಮ ಬಗ್ಗೆ</a></nav>
-    <button class="cart-trigger" id="open-cart" aria-label="ಆರ್ಡರ್ ತೆರೆಯಿರಿ"><span>ನನ್ನ ಆರ್ಡರ್</span><span class="cart-count" id="cart-count">0</span></button>
+    <div class="nav-actions"><button type="button" id="language-toggle" class="language-toggle" lang="en" aria-label="Switch to English">English</button><button class="cart-trigger" id="open-cart" aria-label="ಆರ್ಡರ್ ತೆರೆಯಿರಿ"><span>ನನ್ನ ಆರ್ಡರ್</span><span class="cart-count" id="cart-count">0</span></button></div>
   </div>
 </header>
 <main>
@@ -69,9 +69,11 @@
     <p class="admin-note">ಪ್ರಾಯೋಗಿಕ ನಿರ್ವಹಣೆ: ಬದಲಾವಣೆಗಳು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತವೆ. ಎಲ್ಲ ಗ್ರಾಹಕರಿಗೆ ಹೊಸ ದರ ತೋರಿಸಲು menu.json ರಫ್ತು ಮಾಡಿ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಪ್ರಕಟಿಸಿ. ಇದು ಸುರಕ್ಷಿತ ಲಾಗಿನ್ ಅಲ್ಲ.</p>
     <form id="item-form">
       <fieldset><legend id="item-form-title">ಹೊಸ ತಿಂಡಿ ಸೇರಿಸಿ</legend>
-      <label>ತಿಂಡಿಯ ಹೆಸರು<input id="item-name" required maxlength="80" placeholder="ಉದಾ: ದೋಸೆ"></label>
+      <label>ತಿಂಡಿಯ ಹೆಸರು (ಕನ್ನಡ)<input id="item-name" required maxlength="80" placeholder="ಉದಾ: ದೋಸೆ"></label>
+      <label>ತಿಂಡಿಯ ಹೆಸರು (English, ಐಚ್ಛಿಕ)<input id="item-name-en" maxlength="80" placeholder="e.g. Dosa"></label>
       <label>ಪೂರ್ಣ ಪ್ಲೇಟ್ ದರ (₹)<input id="item-price" type="number" min="1" max="99999" step="0.01" required value="50"></label>
-      <label>ವಿವರಣೆ (ಐಚ್ಛಿಕ)<input id="item-description" maxlength="200" placeholder="ತಿಂಡಿಯ ಚಿಕ್ಕ ವಿವರಣೆ"></label>
+      <label>ವಿವರಣೆ (ಕನ್ನಡ, ಐಚ್ಛಿಕ)<input id="item-description" maxlength="200" placeholder="ತಿಂಡಿಯ ಚಿಕ್ಕ ವಿವರಣೆ"></label>
+      <label>ವಿವರಣೆ (English, ಐಚ್ಛಿಕ)<input id="item-description-en" maxlength="200" placeholder="Short English description"></label>
       <button class="button button-primary" type="submit" id="save-item">ತಿಂಡಿ ಸೇರಿಸಿ</button>
       <button class="button button-outline" type="button" id="cancel-edit" hidden>ರದ್ದುಮಾಡಿ</button>
       </fieldset>
