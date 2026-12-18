@@ -101,3 +101,6 @@ html[lang=kn] p,html[lang=kn] small,html[lang=kn] .menu-count{line-height:1.65}
 @media(max-width:800px){.subscription-section{grid-template-columns:1fr}.subscription-meals{padding:0 12px 12px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr}.subscription-meal:first-child{grid-column:auto}.subscription-meal{min-height:145px}.subscription-meal figcaption{font-size:12px;padding:8px 6px;text-align:center}}
 @media(max-width:420px){.subscription-meals{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.subscription-meal:first-child{grid-column:1/-1}.subscription-meal{min-height:125px}.subscription-actions .button{width:100%}.subscription-phone{padding:3px 0}}
 
+
+/* Keep the delivery message highly legible against the dark green badge. */
+.subscription-copy p.subscription-delivery{color:#fff}
