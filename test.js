@@ -88,3 +88,9 @@ element('item-form').handlers.submit({preventDefault(){}});
 run("setLanguage('en')");
 assert(element('menu-grid').innerHTML.includes('Crispy dosa'));
 console.log('PASS: Kannada/English menu, stored language, unchanged cart, both checkout languages and bilingual custom items. No order sent.');
+
+for(const id of ['puri','idli','pohe','uppittu','shira','rice-bath']){
+  assert(fs.existsSync(path.join(__dirname,'food-'+id+'.jpg')));
+  assert(element('menu-grid').innerHTML.includes('food-'+id+'.jpg'));
+}
+console.log('PASS: all six meal photographs included in menu.');

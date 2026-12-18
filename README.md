@@ -41,3 +41,6 @@ The active website source is at repository root. The reference poster is stored 
 
 ## Kannada / English
 Kannada is the default. Customers can switch to English (and back to ಕನ್ನಡ) in the header; their preference and cart are preserved in browser storage. Menu, checkout, WhatsApp order text and menu administration are translated. Add Kannada and English item names and descriptions in the admin preview; the same price applies to both languages. Missing English item translations fall back to the Kannada entry. Export the bilingual menu.json and publish to make admin changes visible to all customers.
+
+## Menu photographs
+The six original menu items have local optimized JPEG assets. These are AI-generated illustrative food photos, not photographs of the kitchen's actual portions. New items have no photo until an asset and its association are added. The website displays a bilingual illustrative-photo notice.

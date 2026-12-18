@@ -58,6 +58,7 @@ const t=(kn,en)=>language==='en'?en:kn;
 const itemName=m=>language==='en'?(m.name_en||m.name):m.name;
 const itemDescription=m=>language==='en'?(m.description_en||m.description):m.description;
 const STATIC_TRANSLATIONS = {
+  "ಚಿತ್ರಗಳು ಉದಾಹರಣೆಗೆ ಮಾತ್ರ. ನಿಜವಾದ ಬಡಿಸುವ ವಿಧಾನ ಬದಲಾಗಬಹುದು.": "Illustrative food photos. Actual presentation may vary.",
   "ತಿಂಡಿಗಳ ಪಟ್ಟಿಗೆ ಹೋಗಿ": "Skip to menu",
   "ಕ್ಲೌಡ್ ಕಿಚನ್ · ಸಸ್ಯಾಹಾರಿ": "Cloud Kitchen · Veg Only",
   "ತಿಂಡಿಗಳ ಪಟ್ಟಿ": "Menu",
@@ -205,9 +206,14 @@ function control(id){
   return '<div class="stepper"><button type="button" class="quantity-button" data-id="'+id+'" data-change="-1" aria-label="'+t('ಪ್ರಮಾಣ ಕಡಿಮೆ ಮಾಡಿ','Decrease quantity')+'">−</button><span>'+q+'</span><button type="button" class="quantity-button" data-id="'+id+'" data-change="1" aria-label="'+t('ಪ್ರಮಾಣ ಹೆಚ್ಚಿಸಿ','Increase quantity')+'" '+(q>=99?'disabled':'')+'>+</button></div>';
 }
 function renderFilters(){ $('filters').innerHTML=''; }
+const PHOTO_IDS=['puri','idli','pohe','uppittu','shira','rice-bath'];
+function menuPhoto(m){
+  if(!PHOTO_IDS.includes(m.id))return '';
+  return '<div class="item-photo"><img src="./food-'+m.id+'.jpg" alt="'+esc(itemName(m))+'" loading="lazy" decoding="async" width="750" height="500"></div>';
+}
 function renderMenu(){
   $('menu-count').textContent=MENU.length+' '+t('ತಿಂಡಿಗಳು','items');
-  $('menu-grid').innerHTML=MENU.map(m=>'<article class="item-card"><div class="item-body"><div class="item-category">'+t('ಸಸ್ಯಾಹಾರಿ · ಬೆಳಗಿನ ತಿಂಡಿ','Vegetarian · Morning tiffin')+'</div><h3 class="item-name">'+esc(itemName(m))+'</h3><p class="item-desc">'+esc(itemDescription(m))+'</p><div class="item-bottom"><span class="price">'+money(m.price)+' <small>'+t('ಪೂರ್ಣ ಪ್ಲೇಟ್','Full plate')+'</small></span><div data-controls="'+m.id+'">'+control(m.id)+'</div></div></div></article>').join('');
+  $('menu-grid').innerHTML=MENU.map(m=>'<article class="item-card">'+menuPhoto(m)+'<div class="item-body"><div class="item-category">'+t('ಸಸ್ಯಾಹಾರಿ · ಬೆಳಗಿನ ತಿಂಡಿ','Vegetarian · Morning tiffin')+'</div><h3 class="item-name">'+esc(itemName(m))+'</h3><p class="item-desc">'+esc(itemDescription(m))+'</p><div class="item-bottom"><span class="price">'+money(m.price)+' <small>'+t('ಪೂರ್ಣ ಪ್ಲೇಟ್','Full plate')+'</small></span><div data-controls="'+m.id+'">'+control(m.id)+'</div></div></div></article>').join('');
 }
 function renderCart(){
   const chosen=MENU.filter(m=>cart[m.id]);
